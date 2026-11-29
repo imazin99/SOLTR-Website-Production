@@ -374,7 +374,7 @@ exports.forgotPassword = async (req, res) => {
         customer.resetTokenExpiry = new Date(Date.now() + RESET_TOKEN_EXPIRY_MS);
         await customer.save();
 
-        const resetLink = `${FRONTEND_URL}/auth/reset-password.html?token=${rawToken}`;
+        const resetLink = `${getFrontendUrl()}/auth/reset-password.html?token=${rawToken}`;
 
         sendPasswordResetEmail(customer, resetLink, RESET_TOKEN_EXPIRY_MINUTES).catch(err => {
           console.error('[customerAuthController] Failed to send password reset email:', err);
@@ -384,15 +384,11 @@ exports.forgotPassword = async (req, res) => {
 
     res.json(GENERIC_FORGOT_PASSWORD_RESPONSE);
   } catch (err) {
-    // Even on an unexpected error, don't return anything that could hint at account existence.
+    console.error('[customerAuthController] forgotPassword error:', err);
     res.json(GENERIC_FORGOT_PASSWORD_RESPONSE);
   }
 };
 
-/* ═══════════════════════════════════════════════════
-   POST /api/customers/reset-password
-   Public. Body: { token, password }
-═══════════════════════════════════════════════════ */
 exports.resetPassword = async (req, res) => {
   try {
     const { token, password } = req.body;
