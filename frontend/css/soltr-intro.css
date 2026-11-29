@@ -1,0 +1,256 @@
+/*
+ * SOLTR cinematic intro
+ * Isolated feature styles. Do not fold these rules into the global storefront CSS.
+ */
+
+#soltrIntro[hidden] {
+  display: none !important;
+}
+
+#soltrIntro.soltr-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: stretch;
+  overflow: hidden;
+  background: #09090a;
+  color: #f7f5f0;
+  isolation: isolate;
+  pointer-events: auto;
+}
+
+#soltrIntro .soltr-intro-panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(110, 20, 35, .15), transparent 31%),
+    linear-gradient(150deg, #09090a 0%, #0c0c0e 57%, #070708 100%);
+  perspective: 1400px;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+#soltrIntro .soltr-intro-panel::before,
+#soltrIntro .soltr-intro-panel::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+#soltrIntro .soltr-intro-panel::before {
+  z-index: 0;
+  opacity: .17;
+  background:
+    linear-gradient(115deg, transparent 0 34%, rgba(236, 231, 221, .055) 48%, transparent 62%),
+    radial-gradient(ellipse at 50% 110%, rgba(110, 20, 35, .16), transparent 55%);
+}
+
+#soltrIntro .soltr-intro-panel::after {
+  z-index: 4;
+  opacity: .16;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+}
+
+#soltrIntro .soltr-intro-brandline,
+#soltrIntro .soltr-intro-cue,
+#soltrIntro .soltr-intro-skip {
+  position: absolute;
+  z-index: 5;
+  font-family: var(--mono, "JetBrains Mono", monospace);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+
+#soltrIntro .soltr-intro-brandline {
+  top: clamp(22px, 5vw, 46px);
+  left: clamp(22px, 5vw, 54px);
+  margin: 0;
+  color: rgba(236, 231, 221, .52);
+  font-size: 10px;
+}
+
+#soltrIntro .soltr-intro-brandline::before {
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  margin: 0 10px 3px 0;
+  background: var(--burgundy-light, #8c1f2e);
+  content: "";
+}
+
+#soltrIntro .soltr-intro-cue {
+  bottom: clamp(46px, 8vh, 74px);
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: rgba(236, 231, 221, .72);
+  cursor: pointer;
+  font-size: 10px;
+  transform: translateX(-50%);
+}
+
+#soltrIntro .soltr-intro-cue::after {
+  width: 30px;
+  height: 1px;
+  background: var(--burgundy-light, #8c1f2e);
+  content: "";
+  transition: width .2s ease;
+}
+
+#soltrIntro .soltr-intro-cue:hover::after,
+#soltrIntro .soltr-intro-cue:focus-visible::after {
+  width: 44px;
+}
+
+#soltrIntro .soltr-intro-skip {
+  right: clamp(22px, 5vw, 54px);
+  bottom: clamp(22px, 5vw, 46px);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 0 10px 10px;
+  border: 0;
+  background: transparent;
+  color: rgba(236, 231, 221, .48);
+  cursor: pointer;
+  font-size: 9px;
+}
+
+#soltrIntro .soltr-intro-skip:hover,
+#soltrIntro .soltr-intro-skip:focus-visible {
+  color: var(--paper, #f7f5f0);
+}
+
+#soltrIntro .soltr-intro-cue:focus-visible,
+#soltrIntro .soltr-intro-skip:focus-visible {
+  outline: 2px solid var(--burgundy-light, #8c1f2e);
+  outline-offset: 4px;
+}
+
+#soltrIntro .soltr-intro-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: min(78vw, 720px);
+  aspect-ratio: 3 / 2;
+  place-items: center;
+  perspective: 1180px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+#soltrIntro .soltr-intro-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity, filter;
+}
+
+#soltrIntro .soltr-intro-logo--depth {
+  z-index: 0;
+  opacity: 0;
+  filter: brightness(0) saturate(100%) invert(14%) sepia(40%) saturate(1947%) hue-rotate(319deg) brightness(75%) contrast(106%);
+  transform: translate3d(calc(-50% - 12px), calc(-50% + 14px), -18px) scale(.955) rotateX(7deg) rotateY(-5deg);
+}
+
+#soltrIntro .soltr-intro-logo--main {
+  z-index: 1;
+  opacity: 0;
+  filter: brightness(0) invert(1);
+  transform: translate3d(-50%, -50%, 0) scale(.94) rotateX(6deg) rotateY(-4deg);
+}
+
+#soltrIntro .soltr-intro-light {
+  position: absolute;
+  z-index: 3;
+  top: 22%;
+  left: -34%;
+  width: 26%;
+  height: 58%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .22), transparent);
+  filter: blur(12px);
+  opacity: 0;
+  transform: skewX(-18deg);
+  will-change: transform, opacity;
+}
+
+#soltrIntro.soltr-intro--reduced .soltr-intro-logo--main {
+  opacity: 1;
+  filter: brightness(0) invert(1);
+  transform: translate(-50%, -50%);
+}
+
+#soltrIntro.soltr-intro--reduced .soltr-intro-logo--depth {
+  opacity: .22;
+  transform: translate(calc(-50% - 5px), calc(-50% + 6px));
+}
+
+#soltrIntro.soltr-intro--reduced .soltr-intro-cue,
+#soltrIntro.soltr-intro--reduced .soltr-intro-skip {
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  #soltrIntro .soltr-intro-panel {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  #soltrIntro .soltr-intro-stage {
+    width: min(88vw, 560px);
+  }
+
+  #soltrIntro .soltr-intro-logo--depth {
+    transform: translate3d(calc(-50% - 6px), calc(-50% + 8px), -8px) scale(.975);
+  }
+
+  #soltrIntro .soltr-intro-logo--main {
+    transform: translate3d(-50%, -50%, 0) scale(.96);
+  }
+
+  #soltrIntro .soltr-intro-cue {
+    bottom: 54px;
+  }
+
+  #soltrIntro .soltr-intro-skip {
+    bottom: 22px;
+  }
+
+  #soltrIntro .soltr-intro-light,
+  #soltrIntro .soltr-intro-panel::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #soltrIntro .soltr-intro-panel,
+  #soltrIntro .soltr-intro-logo,
+  #soltrIntro .soltr-intro-light,
+  #soltrIntro .soltr-intro-cue::after {
+    transition: none !important;
+  }
+}
