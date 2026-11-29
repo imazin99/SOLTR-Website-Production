@@ -321,12 +321,16 @@ exports.createOrder = async (req, res) => {
       await session.endSession();
     }
 
-    res.status(201).json(order);
-
-    /* Confirmation delivery is intentionally fire-and-forget after persistence. */
-    sendOrderConfirmationEmail(order).catch(err => {
+    try {
+      const emailResult = await sendOrderConfirmationEmail(order);
+      if (!emailResult?.success) {
+        console.error('[orderController] Order confirmation email not sent:', emailResult?.error);
+      }
+    } catch (err) {
       console.error('[orderController] Failed to send order confirmation email:', err);
-    });
+    }
+
+    res.status(201).json(order);
   } catch (err) {
     const failure = publicOrderError(err, 'createOrder failed');
     res.status(failure.status).json({ message: failure.message });
